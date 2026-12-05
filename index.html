@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Créez une carte de vœux animée de Nouvel An et envoyez-la par simple lien. Sans compte, sans pub.">
+<meta property="og:title" content="Étincelle — cartes de vœux animées">
+<meta property="og:description" content="Une surprise de Nouvel An avec feux d'artifice, musique et photo, à envoyer par lien.">
+<title>Étincelle — Cartes de vœux animées</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-title="tagline">
+<div class="stars" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <a class="logo" href="index.html"><span aria-hidden="true">✨</span> Étincelle</a>
+  <button class="pill" id="lang" type="button"></button>
+</header>
+
+<main>
+  <section class="screen hero">
+    <p class="kicker" data-i18n="h_kicker"></p>
+    <h1 data-i18n-html="h_title"></h1>
+    <p class="sub" data-i18n="h_sub"></p>
+    <div class="cta">
+      <a class="btn" href="creer.html" data-i18n="h_cta"></a>
+      <a class="btn ghost" href="carte.html" data-i18n="h_demo"></a>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="steps">
+      <div class="glass"><h3 data-i18n="s1_t"></h3><p data-i18n="s1_d"></p></div>
+      <div class="glass"><h3 data-i18n="s2_t"></h3><p data-i18n="s2_d"></p></div>
+      <div class="glass"><h3 data-i18n="s3_t"></h3><p data-i18n="s3_d"></p></div>
+    </div>
+  </div>
+
+  <div class="wrap" style="padding-top:0">
+    <h2 class="sec-title" data-i18n="h_themes"></h2>
+    <div class="swatches" id="sw"></div>
+  </div>
+
+  <div class="wrap priv" style="padding-top:0">
+    <div class="glass">
+      <h3 data-i18n="h_priv_t"></h3>
+      <p data-i18n="h_priv_d"></p>
+    </div>
+  </div>
+</main>
+
+<footer class="foot"><a href="confidentialite.html" data-i18n="f_priv"></a> · © Étincelle</footer>
+
+<script src="js/common.js"></script>
+<script src="js/fx.js"></script>
+<script>
+  const fx = createFX(document.getElementById('fx'));
+  fx.setCfg(THEMES.nuit); fx.ambient(true);
+  function drawSwatches(){
+    const box = document.getElementById('sw'); box.textContent = '';
+    Object.keys(THEMES).forEach(k => {
+      const th = THEMES[k], d = document.createElement('div');
+      d.className = 'sw'; d.textContent = th[UILANG];
+      d.style.background = `radial-gradient(ellipse at 50% 130%,${th.bg[0]},${th.bg[1]} 55%,${th.bg[2]})`;
+      box.appendChild(d);
+    });
+  }
+  function refresh(){ applyI18n(); document.getElementById('lang').textContent = t('other_lang'); drawSwatches(); }
+  document.getElementById('lang').onclick = () => { setUILang(UILANG === 'fr' ? 'en' : 'fr'); refresh(); };
+  refresh();
+</script>
+</body>
+</html>

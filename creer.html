@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Créer ma carte — Étincelle</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-title="c_title">
+<div class="stars" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="logo" href="index.html"><span aria-hidden="true">✨</span> Étincelle</a>
+  <button class="pill" id="lang" type="button"></button>
+</header>
+
+<main class="app">
+  <div class="glass panel">
+    <nav class="steps-nav" id="stepsNav" aria-label="Étapes"></nav>
+
+    <!-- 1. Thème -->
+    <section class="step on" data-step="1">
+      <h2 data-i18n="theme_h"></h2>
+      <div class="themes" id="themes" style="margin-top:16px"></div>
+      <div class="nav"><span></span><button class="btn" type="button" data-next data-i18n="next"></button></div>
+    </section>
+
+    <!-- 2. Message -->
+    <section class="step" data-step="2">
+      <h2 data-i18n="msg_h"></h2>
+      <div class="row">
+        <div><label class="lbl" for="dest" data-i18n="dest_h"></label><select id="dest"></select></div>
+        <div><label class="lbl" for="tone" data-i18n="tone_h"></label><select id="tone"></select></div>
+      </div>
+      <p class="lbl" data-i18n="sugg_h"></p>
+      <div class="chips" id="chips"></div>
+      <label class="lbl sr" for="msg" data-i18n="msg_h"></label>
+      <textarea id="msg" maxlength="400" style="margin-top:16px" data-i18n-ph="msg_ph"></textarea>
+      <div class="msgbar"><button class="pill" type="button" id="other"></button><span id="count">0/400</span></div>
+      <p class="error" id="msgErr" role="alert"></p>
+      <div class="nav"><button class="btn ghost" type="button" data-back data-i18n="back"></button><button class="btn" type="button" data-next data-i18n="next"></button></div>
+    </section>
+
+    <!-- 3. Détails -->
+    <section class="step" data-step="3">
+      <div class="row">
+        <div><label class="lbl" for="name" data-i18n="name_h"></label><input type="text" id="name" maxlength="40" data-i18n-ph="name_ph" autocomplete="off"></div>
+        <div><label class="lbl" for="sign" data-i18n="sign_h"></label><input type="text" id="sign" maxlength="60" data-i18n-ph="sign_ph" autocomplete="off"></div>
+      </div>
+      <p class="lbl" data-i18n="cl_h"></p>
+      <div class="seg" id="segLang"></div>
+      <p class="lbl" data-i18n="font_h"></p>
+      <div class="seg" id="segFont"></div>
+
+      <p class="lbl" data-i18n="photo_h"></p>
+      <div class="photo-row">
+        <div class="thumb" id="thumb" aria-hidden="true">🥂</div>
+        <button class="btn ghost small" type="button" id="photoBtn"></button>
+        <button class="pill hidden" type="button" id="photoDel" data-i18n="photo_remove"></button>
+        <input type="file" id="photoFile" accept="image/*" class="sr" tabindex="-1">
+      </div>
+      <p class="hint" data-i18n="photo_hint"></p>
+      <p class="error" id="photoErr" role="alert"></p>
+      <div id="frameBox" class="hidden"><p class="lbl" data-i18n="frame_h"></p><div class="seg" id="segFrame"></div></div>
+
+      <p class="lbl" data-i18n="snd_h"></p>
+      <label class="checkrow"><input type="checkbox" id="music"><span data-i18n="snd_chk"></span></label>
+
+      <div class="nav"><button class="btn ghost" type="button" data-back data-i18n="back"></button><button class="btn" type="button" data-next data-i18n="next"></button></div>
+    </section>
+
+    <!-- 4. Partage -->
+    <section class="step" data-step="4">
+      <h2 data-i18n="share_h"></h2>
+      <p style="opacity:.85" data-i18n="share_hint"></p>
+      <div class="linkbox"><input type="text" id="link" readonly aria-label="Lien"><button class="btn small" type="button" id="copy"></button></div>
+      <div class="hint"><span data-i18n="link_size"></span> : <b id="size">0</b></div>
+      <div class="gauge"><i id="gbar"></i></div>
+      <p class="hint" id="gtxt"></p>
+      <div class="sharebtns">
+        <a class="btn small" id="wa" target="_blank" rel="noopener"></a>
+        <a class="btn small" id="smsb"></a>
+        <a class="btn small" id="mail"></a>
+        <button class="btn small hidden" type="button" id="native"></button>
+        <a class="btn ghost small" id="openCard" target="_blank" rel="noopener"></a>
+      </div>
+      <p class="note hidden" id="localNote"></p>
+      <div class="nav"><button class="btn ghost" type="button" data-back data-i18n="back"></button><button class="pill" type="button" id="restart"></button></div>
+    </section>
+  </div>
+
+  <aside class="pv" id="pv" aria-label="Aperçu">
+    <button class="pill pv-close" type="button" id="pvClose" data-i18n="close"></button>
+    <div class="phone"><iframe id="frame" src="carte.html?preview" title="Aperçu de la carte"></iframe></div>
+  </aside>
+</main>
+<button class="btn small pv-open" type="button" id="pvOpen">👁 <span data-i18n="preview"></span></button>
+
+<script src="js/common.js"></script>
+<script src="js/messages.js"></script>
+<script src="js/creer.js"></script>
+</body>
+</html>
